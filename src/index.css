@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 97%;
+    --foreground: 350 20% 18%;
+
+    --card: 30 30% 96%;
+    --card-foreground: 350 20% 18%;
+
+    --popover: 30 30% 96%;
+    --popover-foreground: 350 20% 18%;
+
+    --primary: 12 45% 68%;
+    --primary-foreground: 30 25% 97%;
+
+    --secondary: 350 50% 92%;
+    --secondary-foreground: 350 30% 25%;
+
+    --muted: 30 15% 92%;
+    --muted-foreground: 350 12% 45%;
+
+    --accent: 35 35% 88%;
+    --accent-foreground: 350 25% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 25% 88%;
+    --input: 30 25% 88%;
+    --ring: 12 45% 68%;
+
+    --radius: 1rem;
+
+    /* Romantic custom tokens */
+    --rose-gold: 12 45% 68%;
+    --blush: 350 55% 91%;
+    --champagne: 35 35% 88%;
+    --warm-glow: 30 55% 72%;
+    --heart-red: 350 78% 58%;
+    --starry: 240 20% 12%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Quicksand', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* Romantic animations */
+@keyframes float-heart {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(720deg) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes fall-petal {
+  0% {
+    transform: translateY(-5vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) translateX(80px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--rose-gold) / 0.2), 0 0 40px hsl(var(--rose-gold) / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--rose-gold) / 0.4), 0 0 60px hsl(var(--rose-gold) / 0.2);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.15);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border;
+    background: hsl(var(--background) / 0.5);
+    backdrop-filter: blur(12px);
+    border-color: hsl(var(--border) / 0.5);
+  }
+
+  .romantic-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--blush)) 0%,
+      hsl(var(--champagne)) 50%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      160deg,
+      hsl(var(--blush)) 0%,
+      hsl(var(--rose-gold) / 0.3) 30%,
+      hsl(var(--champagne)) 60%,
+      hsl(var(--background)) 100%
+    );
+  }
+
+  .starry-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--starry)) 0%,
+      hsl(240 25% 18%) 50%,
+      hsl(260 20% 22%) 100%
+    );
+  }
+
+  .paper-texture {
+    background: linear-gradient(
+      135deg,
+      hsl(35 40% 93%) 0%,
+      hsl(35 35% 90%) 50%,
+      hsl(30 30% 92%) 100%
+    );
+  }
+
+  .text-romantic-gradient {
+    background: linear-gradient(135deg, hsl(var(--rose-gold)), hsl(var(--heart-red)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float-heart {
+    animation: float-heart linear infinite;
+  }
+
+  .animate-fall-petal {
+    animation: fall-petal linear infinite;
+  }
+
+  .animate-twinkle {
+    animation: twinkle ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--rose-gold) / 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--rose-gold) / 0.6);
+}
